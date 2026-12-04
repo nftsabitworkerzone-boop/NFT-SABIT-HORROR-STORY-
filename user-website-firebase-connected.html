@@ -1,0 +1,678 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>NFT SABIT HORROR STORY</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#f5f5f5;font-family:Arial,sans-serif;padding-bottom:75px}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+header{background:linear-gradient(135deg,#240707,#090909);padding:18px 15px;border-bottom:1px solid #651c1c}
+.brand{font-size:21px;font-weight:900;color:#ff3838;letter-spacing:.5px}
+.tagline{font-size:12px;color:#aaa;margin-top:7px}
+.container{max-width:1000px;margin:auto;padding:14px}
+.searchbox{display:flex;gap:8px;margin:12px 0}
+input,textarea{background:#171313;color:white;border:1px solid #512020;padding:13px;border-radius:9px;width:100%;outline:none}
+input:focus,textarea:focus{border-color:#ef3737}
+.searchbox button,.btn{background:#a51c1c;color:white;border:0;border-radius:8px;padding:11px 15px}
+.searchbox button{white-space:nowrap}
+.categories{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
+.categories button{background:#211010;color:#eee;border:1px solid #542020;border-radius:30px;padding:9px 14px;white-space:nowrap}
+.categories button.active{background:#b51e1e;border-color:#b51e1e}
+.hero{border-radius:14px;padding:25px 18px;background:linear-gradient(110deg,#3c0808,#100909 75%);border:1px solid #702020;margin:8px 0 20px}
+.hero h1{font-size:25px;color:#ff4848;margin:0 0 10px}
+.hero p{color:#ddd;font-size:13px;line-height:1.7}
+.section-title{font-size:18px;border-left:4px solid #e32b2b;padding-left:10px;margin:22px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.story-card{background:#171313;border:1px solid #3e2020;border-radius:12px;overflow:hidden;min-width:0}
+.story-card img{width:100%;height:135px;object-fit:cover;background:#251010;display:block}
+.story-info{padding:11px}
+.story-info h3{font-size:15px;margin:6px 0 8px;line-height:1.5}
+.story-info p{font-size:12px;color:#999;margin:5px 0}
+.story-info .btn{width:100%;margin-top:8px}
+.featured-tag{color:#ff6464;font-size:11px}
+.ad-slot{margin:18px 0;text-align:center;min-height:0;overflow:hidden}
+.ad-label{font-size:10px;color:#777;margin-bottom:5px;letter-spacing:2px}
+.ad-slot:empty{display:none}
+.ad-slot img{max-width:100%}
+#reader{display:none}
+.back{background:#261010;color:#fff;border:1px solid #632020;padding:10px 14px;border-radius:8px}
+.read-title{font-size:25px;color:#ff5050;line-height:1.5}
+.read-meta{font-size:12px;color:#aaa}
+.read-image{width:100%;max-height:350px;object-fit:cover;border-radius:12px;margin:12px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.actions button{background:#281111;color:#fff;border:1px solid #612020;padding:10px 12px;border-radius:8px}
+.story-body{font-size:18px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere;color:#eee}
+.comment{background:#181313;border:1px solid #432020;padding:12px;border-radius:9px;margin:9px 0}
+.comment b{color:#ff7777}
+.comment p{line-height:1.7;white-space:pre-wrap}
+.muted{font-size:12px;color:#999}
+.empty{text-align:center;padding:35px 10px;color:#aaa}
+#favoritesPage{display:none}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#160909;border-top:1px solid #542020;display:flex;justify-content:space-around;padding:11px 5px;z-index:10}
+.bottom-nav button{background:none;border:0;color:#ddd;font-size:12px}
+.bottom-nav button span{display:block;font-size:19px;margin-bottom:4px}
+footer{text-align:center;padding:28px 10px;color:#777;font-size:12px}
+.hidden{display:none!important}
+.direct-btn{display:inline-block;background:#a51c1c;color:white;padding:12px 20px;text-decoration:none;border-radius:8px;margin:12px 0}
+@media(min-width:650px){
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .story-card img{height:175px}
+ .hero{padding:35px}
+ .hero h1{font-size:32px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="container" style="padding:0">
+  <div class="brand">🩸 NFT SABIT HORROR STORY</div>
+  <div class="tagline">ভয়ের গল্পের রহস্যময় জগতে স্বাগতম</div>
+ </div>
+</header>
+
+<div class="container" id="mainArea">
+
+ <div class="searchbox">
+  <input id="searchInput" placeholder="🔍 গল্পের নাম দিয়ে খুঁজুন...">
+  <button onclick="renderStories()">Search</button>
+ </div>
+
+ <section class="hero">
+  <h1>অন্ধকারের ওপারে কী আছে?</h1>
+  <p>রহস্য, ভয় আর অজানা কাহিনির এক অন্য জগৎ। পড়ুন নতুন নতুন বাংলা ভৌতিক গল্প।</p>
+  <button class="btn" onclick="document.getElementById('storySection').scrollIntoView({behavior:'smooth'})">গল্প পড়ুন →</button>
+ </section>
+
+ <div class="categories" id="categoryButtons">
+  <button class="active" onclick="selectCategory('সব গল্প',this)">সব গল্প</button>
+ </div>
+
+ <div id="homeNativeAd" class="ad-slot"></div>
+
+ <section id="featuredSection" class="hidden">
+  <h2 class="section-title">⭐ বিশেষ গল্প</h2>
+  <div class="grid" id="featuredStories"></div>
+ </section>
+
+ <section id="storySection">
+  <h2 class="section-title">🔥 নতুন প্রকাশিত গল্প</h2>
+  <div id="listNativeAd" class="ad-slot"></div>
+  <div class="grid" id="storyList">
+   <div class="empty">গল্প লোড হচ্ছে...</div>
+  </div>
+ </section>
+
+</div>
+
+<!-- FAVORITES -->
+<div class="container" id="favoritesPage">
+ <h2 class="section-title">⭐ আমার Favorite গল্প</h2>
+ <div class="grid" id="favoriteList"></div>
+</div>
+
+<!-- STORY READER -->
+<div class="container" id="reader">
+ <button class="back" onclick="goHome()">← ফিরে যান</button>
+ <div id="topNativeAd" class="ad-slot"></div>
+
+ <h1 class="read-title" id="readTitle"></h1>
+ <p class="read-meta" id="readMeta"></p>
+ <img class="read-image" id="readImage" alt="গল্পের ছবি">
+
+ <div class="actions">
+  <button onclick="likeStory()">❤️ Like <span id="likeCount">0</span></button>
+  <button onclick="toggleFavorite()">⭐ Favorite</button>
+  <button onclick="shareStory()">↗ Share</button>
+  <button onclick="changeFont(1)">A+</button>
+  <button onclick="changeFont(-1)">A-</button>
+ </div>
+
+ <div id="middleNativeAd" class="ad-slot"></div>
+
+ <article id="storyContent" class="story-body"></article>
+
+ <div id="endNativeAd" class="ad-slot"></div>
+
+ <div id="directAdArea" class="hidden" style="text-align:center">
+  <a id="directAdButton" class="direct-btn" target="_blank" rel="nofollow sponsored noopener">আরও জানতে এখানে ক্লিক করুন</a>
+ </div>
+
+ <h2 class="section-title">💬 পাঠকদের মন্তব্য</h2>
+ <div id="loginArea" class="card" style="background:#171313;border:1px solid #432020;border-radius:10px;padding:12px;margin:12px 0">
+  <p class="muted" id="userStatus">মন্তব্য করতে Email ও Password দিয়ে Login করুন।</p>
+  <input type="email" id="userEmail" placeholder="আপনার Gmail / Email">
+  <input type="password" id="userPassword" placeholder="Password (কমপক্ষে ৬ অক্ষর)">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+   <button class="btn" onclick="emailLogin()">Login</button>
+   <button class="btn" onclick="emailRegister()">নতুন Account খুলুন</button>
+   <button class="btn hidden" id="userLogoutBtn" onclick="userLogout()">Logout</button>
+  </div>
+ </div>
+ <textarea id="commentInput" rows="3" placeholder="আপনার মন্তব্য লিখুন..."></textarea>
+ <button class="btn" onclick="sendComment()">মন্তব্য পাঠান</button>
+ <div id="commentList"></div>
+</div>
+
+<footer>
+ <div>NFT SABIT HORROR STORY</div>
+ <p>© 2026 All Rights Reserved</p>
+</footer>
+
+<div class="bottom-nav">
+ <button onclick="goHome()"><span>🏠</span>Home</button>
+ <button onclick="showFavorites()"><span>⭐</span>Favorites</button>
+ <button onclick="openProfile()"><span>👤</span>Profile</button>
+</div>
+
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+
+<script>
+// ==================================
+// FIREBASE CONFIG
+// ==================================
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDAVAAsZ_Z_W9yj6Sjz-bb7Xqv_9hv72Ho",
+  authDomain: "sabit-horror-story.firebaseapp.com",
+  databaseURL: "https://sabit-horror-story-default-rtdb.firebaseio.com",
+  projectId: "sabit-horror-story",
+  storageBucket: "sabit-horror-story.firebasestorage.app",
+  messagingSenderId: "408750299662",
+  appId: "1:408750299662:web:d891af64de0d581468ba5f",
+  measurementId: "G-BWC5D5KPMJ"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth();
+const db=firebase.firestore();
+
+// ==================================
+// APP DATA
+// ==================================
+
+let stories=[];
+let categories=["গ্রামের গল্প","জিনের গল্প","জঙ্গলের গল্প","রহস্য গল্প","হাসপাতালের গল্প","বাড়ির গল্প","সত্য ঘটনা"];
+let currentCategory="সব গল্প";
+let currentStory=null;
+let fontSize=18;
+let adSettings={};
+let adSettingsLoaded=false;
+let adsStarted=false;
+
+const $=id=>document.getElementById(id);
+
+function escapeHTML(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function safeImage(v){
+ try{
+  const u=new URL(v,location.href);
+  return ["https:","http:"].includes(u.protocol)?u.href:"";
+ }catch{return "";}
+}
+
+// ==================================
+// LOAD STORIES FROM FIREBASE
+// ==================================
+
+db.collection("stories").orderBy("createdAt","desc").onSnapshot(snapshot=>{
+ stories=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+ renderStories();
+ renderFeatured();
+ if(currentStory){
+  const updated=stories.find(s=>s.id===currentStory.id);
+  if(updated){
+   currentStory=updated;
+   $("likeCount").textContent=updated.likes||0;
+  }
+ }
+},error=>{
+ console.error(error);
+ $("storyList").innerHTML='<div class="empty">গল্প লোড করা যায়নি। Firebase সেটিংস পরীক্ষা করুন।</div>';
+});
+
+// ==================================
+// LOAD CATEGORIES
+// ==================================
+
+db.collection("settings").doc("categories").onSnapshot(doc=>{
+ if(doc.exists && Array.isArray(doc.data().items)){
+  categories=doc.data().items;
+  renderCategories();
+ }
+});
+
+function renderCategories(){
+ const all=["সব গল্প",...categories];
+ $("categoryButtons").innerHTML=all.map(c=>`
+ <button class="${c===currentCategory?'active':''}"
+ onclick="selectCategory('${escapeHTML(c)}',this)">${escapeHTML(c)}</button>
+ `).join("");
+}
+
+function selectCategory(c,button){
+ currentCategory=c;
+ document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ renderStories();
+}
+
+function storyCard(s){
+ return `
+ <div class="story-card">
+  <img src="${escapeHTML(safeImage(s.image))}" alt="${escapeHTML(s.title)}"
+  onerror="this.style.display='none'">
+  <div class="story-info">
+   ${s.featured?'<div class="featured-tag">⭐ FEATURED</div>':''}
+   <p>${escapeHTML(s.category||"ভৌতিক গল্প")}</p>
+   <h3>${escapeHTML(s.title)}</h3>
+   <p>লেখক: ${escapeHTML(s.author||"NFT SABIT")}</p>
+   <p>❤️ ${Number(s.likes)||0} Likes</p>
+   <button class="btn" onclick="openStory('${s.id}')">গল্প পড়ুন →</button>
+  </div>
+ </div>`;
+}
+
+function renderStories(){
+ const q=$("searchInput").value.trim().toLowerCase();
+ const list=stories.filter(s=>
+  (currentCategory==="সব গল্প"||s.category===currentCategory)&&
+  String(s.title||"").toLowerCase().includes(q)
+ );
+ $("storyList").innerHTML=list.map(storyCard).join("")||
+ '<div class="empty">কোনো গল্প পাওয়া যায়নি।</div>';
+}
+
+function renderFeatured(){
+ const featured=stories.filter(s=>s.featured);
+ $("featuredSection").classList.toggle("hidden",!featured.length);
+ $("featuredStories").innerHTML=featured.map(storyCard).join("");
+}
+
+$("searchInput").addEventListener("input",renderStories);
+
+// ==================================
+// OPEN STORY
+// ==================================
+
+function openStory(id){
+ const s=stories.find(x=>x.id===id);
+ if(!s)return;
+ currentStory=s;
+ fontSize=18;
+
+ $("mainArea").style.display="none";
+ $("favoritesPage").style.display="none";
+ $("reader").style.display="block";
+
+ $("readTitle").textContent=s.title||"";
+ $("readMeta").textContent="লেখক: "+(s.author||"NFT SABIT")+" • "+(s.category||"ভৌতিক গল্প");
+ $("readImage").src=safeImage(s.image);
+ $("readContent").textContent="";
+ $("storyContent").textContent=s.content||"";
+ $("storyContent").style.fontSize=fontSize+"px";
+ $("likeCount").textContent=s.likes||0;
+
+ history.pushState({storyId:id},"","?story="+encodeURIComponent(id));
+
+ loadComments(id);
+ applyNativeAds();
+}
+
+function goHome(){
+ currentStory=null;
+ $("reader").style.display="none";
+ $("favoritesPage").style.display="none";
+ $("mainArea").style.display="block";
+ history.pushState({home:true},"",location.pathname);
+}
+
+window.addEventListener("popstate",()=>{
+ if(currentStory)goHome();
+});
+
+// ==================================
+// FONT CONTROL
+// ==================================
+
+function changeFont(n){
+ fontSize=Math.max(13,Math.min(30,fontSize+n));
+ $("storyContent").style.fontSize=fontSize+"px";
+}
+
+// ==================================
+// EMAIL / PASSWORD LOGIN
+// ==================================
+
+async function emailLogin(){
+ const email=$("userEmail").value.trim();
+ const password=$("userPassword").value;
+ if(!email||!password)return alert("Email এবং Password লিখুন");
+ try{
+  await auth.signInWithEmailAndPassword(email,password);
+  alert("Login সফল হয়েছে");
+ }catch(e){alert("Login Error: "+e.message);}
+}
+
+async function emailRegister(){
+ const email=$("userEmail").value.trim();
+ const password=$("userPassword").value;
+ if(!email||!password)return alert("Email এবং Password লিখুন");
+ if(password.length<6)return alert("Password কমপক্ষে ৬ অক্ষরের হতে হবে");
+ try{
+  await auth.createUserWithEmailAndPassword(email,password);
+  alert("নতুন Account তৈরি হয়েছে");
+ }catch(e){alert("Account Error: "+e.message);}
+}
+
+async function userLogout(){
+ try{await auth.signOut();alert("Logout হয়েছে");}
+ catch(e){alert(e.message);}
+}
+
+function openProfile(){
+ if(currentStory){
+  $("loginArea").scrollIntoView({behavior:"smooth",block:"center"});
+ }else{
+  alert(auth.currentUser?"আপনি Login করা আছেন: "+auth.currentUser.email:"গল্প খুলে Comment অংশ থেকে Login করুন।");
+ }
+}
+
+auth.onAuthStateChanged(user=>{
+ $("userStatus").textContent=user?
+ "Login করা আছে: "+(user.email||"User"):
+ "মন্তব্য করতে Email ও Password দিয়ে Login করুন।";
+ $("userLogoutBtn").classList.toggle("hidden",!user);
+});
+
+// ==================================
+// FAVORITES
+// ==================================
+
+function getFavorites(){
+ try{return JSON.parse(localStorage.getItem("nftFavorites")||"[]")}
+ catch{return []}
+}
+
+function toggleFavorite(){
+ if(!currentStory)return;
+ let fav=getFavorites();
+ if(fav.includes(currentStory.id)){
+  fav=fav.filter(id=>id!==currentStory.id);
+  alert("Favorite থেকে সরানো হয়েছে");
+ }else{
+  fav.push(currentStory.id);
+  alert("Favorite-এ যোগ হয়েছে");
+ }
+ localStorage.setItem("nftFavorites",JSON.stringify(fav));
+}
+
+function showFavorites(){
+ $("mainArea").style.display="none";
+ $("reader").style.display="none";
+ $("favoritesPage").style.display="block";
+ const fav=getFavorites();
+ const list=stories.filter(s=>fav.includes(s.id));
+ $("favoriteList").innerHTML=list.map(storyCard).join("")||
+ '<div class="empty">এখনো কোনো Favorite গল্প নেই।</div>';
+}
+
+// ==================================
+// LIKE
+// ==================================
+
+async function likeStory(){
+ if(!currentStory)return;
+ const user=auth.currentUser;
+ if(!user){alert("Like করতে আগে Email ও Password দিয়ে Login করুন");return;}
+
+ const key="nftLiked_"+currentStory.id;
+ const liked=JSON.parse(localStorage.getItem(key)||"[]");
+
+ if(liked.includes(user.uid)){
+  alert("এই গল্পে তুমি আগেই Like দিয়েছ");
+  return;
+ }
+
+ try{
+  await db.collection("stories").doc(currentStory.id).update({
+   likes:firebase.firestore.FieldValue.increment(1)
+  });
+  liked.push(user.uid);
+  localStorage.setItem(key,JSON.stringify(liked));
+ }catch(e){alert(e.message);}
+}
+
+// ==================================
+// SHARE
+// ==================================
+
+async function shareStory(){
+ if(!currentStory)return;
+ const url=location.origin+location.pathname+"?story="+encodeURIComponent(currentStory.id);
+ try{
+  if(navigator.share){
+   await navigator.share({title:currentStory.title,url});
+  }else{
+   await navigator.clipboard.writeText(url);
+   alert("গল্পের লিংক কপি হয়েছে");
+  }
+ }catch(e){
+  console.log(e);
+ }
+}
+
+// ==================================
+// COMMENTS
+// ==================================
+
+async function sendComment(){
+ const user=auth.currentUser;
+ if(!user){alert("আগে Email ও Password দিয়ে Login করুন");return;}
+ if(!currentStory)return;
+
+ const value=$("commentInput").value.trim();
+ if(!value)return alert("মন্তব্য লিখুন");
+
+ if(value.length>1000)return alert("মন্তব্য সর্বোচ্চ ১০০০ অক্ষর হতে পারবে");
+
+ try{
+  await db.collection("comments").add({
+   storyId:currentStory.id,
+   text:value,
+   user:user.displayName||"Reader",
+   uid:user.uid,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  $("commentInput").value="";
+ }catch(e){alert(e.message);}
+}
+
+async function loadComments(id){
+ $("commentList").innerHTML="<p class='muted'>মন্তব্য লোড হচ্ছে...</p>";
+ try{
+  const snap=await db.collection("comments").where("storyId","==",id).get();
+  const comments=snap.docs.map(d=>d.data()).sort((a,b)=>{
+   const x=a.createdAt?.toMillis?.()||0;
+   const y=b.createdAt?.toMillis?.()||0;
+   return y-x;
+  });
+
+  $("commentList").innerHTML=comments.map(c=>`
+   <div class="comment">
+    <b>${escapeHTML(c.user||"Reader")}</b>
+    <p>${escapeHTML(c.text)}</p>
+   </div>`).join("")||"<p class='muted'>এখনো কোনো মন্তব্য নেই।</p>";
+ }catch(e){
+  $("commentList").innerHTML="<p class='muted'>মন্তব্য লোড করা যায়নি।</p>";
+ }
+}
+
+// ==================================
+// LOAD AD SETTINGS FROM ADMIN
+// ==================================
+
+db.collection("settings").doc("ads").onSnapshot(doc=>{
+ if(!doc.exists){
+  adSettings={};
+  adSettingsLoaded=true;
+  return;
+ }
+
+ adSettings=doc.data();
+ adSettingsLoaded=true;
+ startGlobalAds();
+ applyNativeAds();
+ applyDirectLink();
+},error=>console.error("Ad settings:",error));
+
+// ==================================
+// TRUSTED AD SCRIPT LOADER
+// Only insert scripts supplied by your
+// trusted Adsterra account via Admin.
+// ==================================
+
+function runAdCode(target,code){
+ if(!target||!code)return;
+
+ target.replaceChildren();
+
+ const parser=new DOMParser();
+ const parsed=parser.parseFromString(code,"text/html");
+
+ [...parsed.body.childNodes].forEach(node=>{
+  if(node.nodeType===Node.TEXT_NODE){
+   target.appendChild(document.createTextNode(node.textContent));
+  }else if(node.nodeType===Node.ELEMENT_NODE){
+   if(node.tagName==="SCRIPT"){
+    const s=document.createElement("script");
+    [...node.attributes].forEach(a=>s.setAttribute(a.name,a.value));
+    s.textContent=node.textContent;
+    target.appendChild(s);
+   }else{
+    target.appendChild(node.cloneNode(true));
+   }
+  }
+ });
+
+ [...parsed.head.querySelectorAll("script")].forEach(node=>{
+  const s=document.createElement("script");
+  [...node.attributes].forEach(a=>s.setAttribute(a.name,a.value));
+  s.textContent=node.textContent;
+  target.appendChild(s);
+ });
+}
+
+// ==================================
+// GLOBAL POPUNDER + SOCIAL BAR
+// Load once per page visit.
+// ==================================
+
+function startGlobalAds(){
+ if(adsStarted||!adSettingsLoaded)return;
+ adsStarted=true;
+
+ if(adSettings.popunderOn&&adSettings.popunder){
+  const holder=document.createElement("div");
+  holder.hidden=true;
+  document.body.appendChild(holder);
+  runAdCode(holder,adSettings.popunder);
+ }
+
+ if(adSettings.socialbarOn&&adSettings.socialbar){
+  const holder=document.createElement("div");
+  holder.hidden=true;
+  document.body.appendChild(holder);
+  runAdCode(holder,adSettings.socialbar);
+ }
+}
+
+// ==================================
+// NATIVE AD POSITIONS
+// ==================================
+
+function applyNativeAds(){
+ if(!adSettingsLoaded)return;
+
+ const p=adSettings.positions||{};
+ const code=adSettings.native;
+ const enabled=!!adSettings.nativeOn&&!!code;
+
+ const positions=[
+  ["homeNativeAd",p.home],
+  ["listNativeAd",p.list],
+  ["topNativeAd",p.top],
+  ["middleNativeAd",p.middle],
+  ["endNativeAd",p.end]
+ ];
+
+ positions.forEach(([id,allowed])=>{
+  const el=$(id);
+  if(!el)return;
+
+  el.replaceChildren();
+
+  if(enabled&&allowed){
+   el.innerHTML='<div class="ad-label">ADVERTISEMENT</div>';
+   const target=document.createElement("div");
+   el.appendChild(target);
+   runAdCode(target,code);
+  }
+ });
+}
+
+// ==================================
+// DIRECT LINK
+// ==================================
+
+function applyDirectLink(){
+ const enabled=!!adSettings.directOn;
+ const url=adSettings.direct;
+
+ if(enabled&&url){
+  try{
+   const u=new URL(url);
+   if(!["https:","http:"].includes(u.protocol))throw new Error();
+   $("directAdButton").href=u.href;
+   $("directAdArea").classList.remove("hidden");
+  }catch{
+   $("directAdArea").classList.add("hidden");
+  }
+ }else{
+  $("directAdArea").classList.add("hidden");
+ }
+}
+
+// ==================================
+// OPEN STORY FROM SHARED URL
+// ==================================
+
+window.addEventListener("load",()=>{
+ const id=new URLSearchParams(location.search).get("story");
+ if(id){
+  const wait=setInterval(()=>{
+   const s=stories.find(x=>x.id===id);
+   if(s){
+    clearInterval(wait);
+    openStory(id);
+   }
+  },300);
+  setTimeout(()=>clearInterval(wait),15000);
+ }
+});
+
+</script>
+</body>
+</html>
